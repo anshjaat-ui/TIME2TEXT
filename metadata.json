@@ -1,0 +1,6 @@
+{
+  "name": "TIME2TEXT",
+  "description": "Personal offline scheduled messaging assistant for WhatsApp, SMS, Telegram, Email, and local reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
