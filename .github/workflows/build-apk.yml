@@ -3,14 +3,14 @@ name: Build TIME2TEXT Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
   workflow_dispatch:
 
 jobs:
   build-and-test:
-    name: Test & Build APK
+    name: Build TIME2TEXT APK
     runs-on: ubuntu-latest
 
     steps:
@@ -29,17 +29,7 @@ jobs:
           gradle-version: '9.3.1'
 
       - name: Build Debug APK
-  run: gradle :app:assembleDebug --stacktrace
-
-      - name: Build Debug APK
         run: gradle :app:assembleDebug --stacktrace
-
-      - name: Build Release APK
-        env:
-          KEYSTORE_PATH: ${{ secrets.ANDROID_KEYSTORE_PATH }}
-          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: gradle :app:assembleRelease --stacktrace
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
@@ -48,18 +38,9 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-      - name: Upload Release APK Artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: time2text-release-apk
-          path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: ignore
-
       - name: Publish Build Summary
         if: always()
         run: |
           echo "### TIME2TEXT Build Summary" >> $GITHUB_STEP_SUMMARY
-          echo "- Unit & Robolectric Tests: Executed" >> $GITHUB_STEP_SUMMARY
-          echo "- Debug APK: See workflow artifacts" >> $GITHUB_STEP_SUMMARY
-          echo "- Release APK: See workflow artifacts" >> $GITHUB_STEP_SUMMARY
+          echo "- Debug APK build attempted" >> $GITHUB_STEP_SUMMARY
+          echo "- Check workflow artifacts for APK" >> $GITHUB_STEP_SUMMARY
